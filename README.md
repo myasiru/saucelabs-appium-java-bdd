@@ -1,7 +1,10 @@
 # 📱 SauceLabs Mobile Test Automation Framework
 
-> **Enterprise-grade** · **Production-ready** · Appium 2.x · Java 21 · Maven · JUnit 5 · Cucumber BDD
+> Appium 2.x · Java 21 · Maven · JUnit 5 · Cucumber BDD
 
+Mobile test framework for the [Sauce Labs My Demo App (Android)](https://github.com/saucelabs/my-demo-app-android). 10 Gherkin scenarios (5 login, 5 products) with Page Object Model (screen objects), W3C gesture actions, and GitHub Actions CI. Personal portfolio project.
+
+**Scope:** Tested on an Android emulator (Pixel_7, API 34).
 [![Java](https://img.shields.io/badge/Java-21-orange?logo=openjdk)](https://adoptium.net/)
 [![Appium](https://img.shields.io/badge/Appium-2.x-purple?logo=appium)](https://appium.io)
 [![Cucumber](https://img.shields.io/badge/Cucumber-7.x-green?logo=cucumber)](https://cucumber.io)
@@ -34,7 +37,7 @@ Follow these steps right after cloning the repository:
 
 ### 1. Clone the repository
 ```bash
-git clone <repository_url>
+git clone https://github.com/myasiru/saucelabs-appium-java-bdd.git
 cd saucelabs-appium-java-bdd
 ```
 
@@ -380,6 +383,7 @@ valid.password=10203040
 invalid.password=wrongPass99
 unregistered.email=notfound@example.com
 locked.username=alice@example.com
+> The credentials above are the public demo credentials of the Sauce Labs demo app, not real accounts.
 
 # Reporting
 screenshot.on.failure=true
@@ -461,8 +465,7 @@ mvn test -Dtest=FailedTestRunner "-Dcucumber.features=@target/rerun.txt"
 ## Framework Design Decisions
 
 ### 1. Thread-Safe Driver (`Driver.java`)
-Uses `ThreadLocal<AppiumDriver>` to ensure that each parallel test thread maintains its own driver session. This isolates state and prevents cross-test race conditions.
-
+Uses `ThreadLocal<AppiumDriver>` so each test thread holds its own driver session. Tests currently run sequentially on a single emulator; the design allows parallel runs when multiple devices are available.
 ### 2. Screen Object Model (SOM) + Fluent Pattern
 Pages inherit from `BasePage.java` which encapsulates element wait guards. Action methods return page instances enabling fluent chaining:
 ```java
@@ -483,7 +486,7 @@ Mobile interactions (scrolls, swipes, drags) strictly implement the modern **W3C
 
 ## CI/CD Strategy
 
-The repository includes a production-ready GitHub Actions workflow in [`.github/workflows/ci.yml`](.github/workflows/ci.yml):
+The repository includes a GitHub Actions workflow in [`.github/workflows/ci.yml`](.github/workflows/ci.yml):
 - Configures Java 21, Android SDK, and KVM hardware acceleration.
 - Starts an Android emulator (API 33) and Appium server.
 - Executes `mvn test -Psmoke`.
@@ -534,10 +537,6 @@ After test execution, reports are generated automatically under `target/cucumber
   2. If the emulator is `offline`, restart it.
   3. Reset the adb daemon: `adb kill-server && adb start-server`.
   4. Ensure `android.deviceName` in `configuration.properties` matches the device serial from `adb devices`.
-
-### 4. `EPERM: operation not permitted` or Sandbox Permission on Windows
-- **Cause:** Command running in a restricted sandbox or shell without proper user permissions to `~/.android`.
-- **Solution:** Ensure your command prompt or terminal has standard user privileges and access to `C:\Users\<username>\.android`.
 
 ---
 
