@@ -5,6 +5,7 @@
 Mobile test framework for the [Sauce Labs My Demo App (Android)](https://github.com/saucelabs/my-demo-app-android). 10 Gherkin scenarios (5 login, 5 products) with Page Object Model (screen objects), W3C gesture actions, and GitHub Actions CI. Personal portfolio project.
 
 **Scope:** Tested on an Android emulator (Pixel_7, API 34).
+
 [![Java](https://img.shields.io/badge/Java-21-orange?logo=openjdk)](https://adoptium.net/)
 [![Appium](https://img.shields.io/badge/Appium-2.x-purple?logo=appium)](https://appium.io)
 [![Cucumber](https://img.shields.io/badge/Cucumber-7.x-green?logo=cucumber)](https://cucumber.io)
@@ -52,7 +53,7 @@ adb version      # Android Debug Bridge
 
 ### 3. Start Android Emulator
 Launch your emulator via Android Studio Device Manager, or via CLI:
-*(İlk kez kuruyorsanız veya emülatörünüz hazır değilse adım adım görsel rehber için [Android Studio & Emulator Kurulum Kılavuzu](#2-android-studio--emulator-avd-setup-guide) bölümüne bakın)*
+*(If this is your first time setting up or your emulator is not ready yet, see the step-by-step [Android Studio & Emulator Setup Guide](#2-android-studio--emulator-avd-setup-guide) below)*
 ```bash
 # Start emulator (example: Pixel_7)
 emulator -avd Pixel_7
@@ -214,43 +215,43 @@ java -version
 
 ### 2. Android Studio & Emulator (AVD) Setup Guide
 
-Repoyu yeni klonlayan bir kullanıcının testleri çalıştırabilmesi için Android SDK ve bir Android Emülatörüne (veya fiziksel cihaza) ihtiyacı vardır. Aşağıdaki adımları takip ederek 3-5 dakika içinde emülatörü hazır hale getirebilirsiniz.
+To run the tests after cloning the repository, you need the Android SDK and an Android Emulator (or a physical Android device). Follow the steps below to get the emulator ready in 3–5 minutes.
 
-#### Yöntem A: Android Studio Arayüzü (GUI) ile Kurulum (Önerilen)
+#### Option A: Setup via Android Studio GUI (Recommended)
 
-1. **Android Studio'yu İndirin ve Kurun:**
-   - [developer.android.com/studio](https://developer.android.com/studio) adresinden resmi kurulum dosyasını indirin ve standart ayarlarla kurun.
+1. **Download and Install Android Studio:**
+   - Download the official installer from [developer.android.com/studio](https://developer.android.com/studio) and install it with the default settings.
 
-2. **Gerekli SDK Bileşenlerini Yükleyin:**
-   - Android Studio'yu açın: **More Actions** (veya üst menüden **Tools**) → **SDK Manager** sekmesine gidin.
-   - **SDK Platforms** sekmesinde:
-     - ☑️ `Android 14.0 ("UpsideDownCake") - API Level 34` seçin.
-   - **SDK Tools** sekmesinde şu bileşenlerin işaretli olduğundan emin olun:
+2. **Install Required SDK Components:**
+   - Open Android Studio and go to **More Actions** (or **Tools** from the top menu) → **SDK Manager**.
+   - In the **SDK Platforms** tab:
+     - ☑️ Select `Android 14.0 ("UpsideDownCake") - API Level 34`.
+   - In the **SDK Tools** tab, make sure the following components are checked:
      - ☑️ `Android SDK Build-Tools`
      - ☑️ `Android SDK Command-line Tools (latest)`
      - ☑️ `Android Emulator`
      - ☑️ `Android SDK Platform-Tools`
-   - **Apply** → **OK** diyerek indirmeyi tamamlayın.
+   - Click **Apply** → **OK** to finish downloading.
 
-3. **Sanal Cihazı (AVD) Oluşturun:**
-   - Android Studio'da **Device Manager** sekmesini açın (**Tools** → **Device Manager**).
-   - **Create Virtual Device** (veya **+** butonu) butonuna tıklayın.
-   - **Select Hardware:** Telefon kategorisinden **Pixel 7** seçin ve **Next**'e tıklayın.
+3. **Create the Virtual Device (AVD):**
+   - Open **Device Manager** in Android Studio (**Tools** → **Device Manager**).
+   - Click **Create Virtual Device** (or the **+** button).
+   - **Select Hardware:** Choose **Pixel 7** under the Phone category and click **Next**.
    - **System Image:**
-     - **API Level 34** (`UpsideDownCake`, ABI: `x86_64`, Target: `Google APIs`) seçin. (Yanında indirme simgesi varsa tıklayıp indirin).
-     - **Next**'e tıklayın.
-   - **Verify Configuration (Önemli!):**
-     - **AVD Name** alanına tam olarak `Pixel_7` yazın. (Projedeki `configuration.properties` dosyasında varsayılan olarak `android.avdName=Pixel_7` tanımlıdır).
-     - **Graphics:** `Automatic` veya `Hardware - GLES 2.0` olarak bırakın.
-   - **Finish** butonuna tıklayarak kurulumu tamamlayın.
+     - Select **API Level 34** (`UpsideDownCake`, ABI: `x86_64`, Target: `Google APIs`). (If a download icon appears next to it, click to download).
+     - Click **Next**.
+   - **Verify Configuration (Important!):**
+     - Set **AVD Name** to `Pixel_7` exactly. (`configuration.properties` defines `android.avdName=Pixel_7` by default).
+     - Keep **Graphics** as `Automatic` or `Hardware - GLES 2.0`.
+   - Click **Finish** to complete the setup.
 
-4. **Emülatörü Başlatın ve Doğrulayın:**
-   - Device Manager listesinde `Pixel_7` cihazının yanındaki **Play (▶)** simgesine tıklayın.
-   - Emülatör ekranı açılıp ana ekran yüklendikten sonra terminalinizde şu komutu çalıştırın:
+4. **Start and Verify the Emulator:**
+   - Click the **Play (▶)** button next to `Pixel_7` in the Device Manager list.
+   - Once the emulator boots to the home screen, run the following command in your terminal:
      ```bash
      adb devices
      ```
-   - Çıktıda cihazın hazır olduğunu görmelisiniz:
+   - You should see the device listed as ready:
      ```text
      List of devices attached
      emulator-5554    device
@@ -258,87 +259,87 @@ Repoyu yeni klonlayan bir kullanıcının testleri çalıştırabilmesi için An
 
 ---
 
-#### Yöntem B: Terminal / Komut Satırı (CLI) ile Kurulum (Gelişmiş)
+#### Option B: Setup via Terminal / CLI (Advanced)
 
-Android Studio arayüzünü açmadan doğrudan terminal üzerinden emülatör kurmak isterseniz:
+If you prefer to create and launch the emulator directly from the command line without opening the Android Studio GUI:
 
 ```bash
-# 1. SDK bileşenlerini ve API 34 imajını indirin
+# 1. Download SDK components and the API 34 system image
 sdkmanager "platform-tools" "platforms;android-34" "system-images;android-34;google_apis;x86_64"
 
-# 2. Pixel_7 adında emülatör oluşturun
+# 2. Create an emulator named Pixel_7
 avdmanager create avd -n "Pixel_7" -k "system-images;android-34;google_apis;x86_64" --device "pixel_7"
 
-# 3. Emülatörü başlatın
+# 3. Start the emulator
 emulator -avd Pixel_7
 ```
 
 ---
 
-#### Yöntem C: Fiziksel Gerçek Android Cihaz Kullanımı (Alternatif)
+#### Option C: Using a Physical Android Device (Alternative)
 
-Emülatör yerine kendi Android telefonunuzda test koşturmak isterseniz:
-1. Telefonunuzda: **Ayarlar** → **Telefon Hakkında** → **Derleme Numarası (Build Number)** üzerine 7 kez dokunarak **Geliştirici Seçenekleri**ni açın.
-2. **Geliştirici Seçenekleri** menüsünden **USB Hata Ayıklama (USB Debugging)** özelliğini aktif edin.
-3. Telefonu USB kablosuyla bilgisayara bağlayın (Telefonda çıkan "Bu bilgisayara güvenilsin mi?" uyarısına *Her zaman izin ver* deyin).
-4. Terminalde `adb devices` komutunu çalıştırın ve seri numarasını kopyalayın (örn: `RF8M1234567`).
-5. `src/test/resources/configuration.properties` dosyasında `android.deviceName` alanına bu seri numarasını yazın (veya komutta `-Dandroid.deviceName=RF8M1234567` ile geçin).
+If you want to run tests on your own Android phone instead of an emulator:
+1. On your phone, go to **Settings** → **About phone** → tap **Build number** 7 times to enable **Developer options**.
+2. In **Developer options**, enable **USB debugging**.
+3. Connect the phone to your computer via USB cable (accept the *"Allow USB debugging?"* prompt on your phone and choose *Always allow*).
+4. Run `adb devices` in your terminal and copy the device serial number (e.g., `RF8M1234567`).
+5. Set `android.deviceName` in `src/test/resources/configuration.properties` to that serial number (or override it via `-Dandroid.deviceName=RF8M1234567`).
 
 ---
 
-### 3. Android SDK Ortam Değişkenlerini (Environment Variables) Ayarlayın
+### 3. Configure Android SDK Environment Variables
 
-`adb` ve `emulator` komutlarının herhangi bir terminal penceresinden çağrılabilmesi ve Appium'un Android SDK'yı otomatik olarak bulabilmesi için ortam değişkenlerinin tanımlı olması gerekir:
+To run `adb` and `emulator` commands from any terminal window and allow Appium to locate the Android SDK automatically, configure your environment variables:
 
 #### Windows
-1. Başlat menüsüne **"Ortam Değişkenleri"** (Environment Variables) yazıp açın.
-2. **Kullanıcı Değişkenleri** altında **Yeni** butonuna tıklayın:
-   - **Değişken Adı:** `ANDROID_HOME`
-   - **Değişken Değeri:** `C:\Users\<KullaniciAdiniz>\AppData\Local\Android\Sdk`
-3. Yine Kullanıcı Değişkenleri listesindeki **Path** değişkenini seçip **Düzenle**'ye tıklayın ve şu satırları ekleyin:
+1. Open the Start Menu, search for **"Environment Variables"**, and open it.
+2. Under **User variables**, click **New**:
+   - **Variable name:** `ANDROID_HOME`
+   - **Variable value:** `C:\Users\<YourUsername>\AppData\Local\Android\Sdk`
+3. Select the **Path** variable under **User variables**, click **Edit**, and add:
    - `%ANDROID_HOME%\platform-tools`
    - `%ANDROID_HOME%\emulator`
    - `%ANDROID_HOME%\cmdline-tools\latest\bin`
 
-*PowerShell ile tek komutla ayarlamak için:*
+*Or set them in PowerShell with:*
 ```powershell
 [System.Environment]::SetEnvironmentVariable("ANDROID_HOME", "$env:LOCALAPPDATA\Android\Sdk", "User")
 [System.Environment]::SetEnvironmentVariable("Path", "$env:Path;$env:ANDROID_HOME\platform-tools;$env:ANDROID_HOME\emulator", "User")
 ```
 
-#### macOS / Linux (`~/.zshrc` veya `~/.bashrc`)
+#### macOS / Linux (`~/.zshrc` or `~/.bashrc`)
 ```bash
 export ANDROID_HOME=$HOME/Library/Android/sdk
 export PATH=$PATH:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator
 ```
 
-Yeni açacağınız bir terminalde doğrulamak için:
+Verify in a new terminal window:
 ```bash
 adb version
 ```
 
 ---
 
-### 4. Appium ve Sürücü Kurulumu
+### 4. Install Appium and Drivers
 ```bash
-# 1. Appium CLI kurun
+# 1. Install Appium CLI
 npm install -g appium
 
-# 2. UiAutomator2 Android sürücüsünü kurun
+# 2. Install the UiAutomator2 Android driver
 appium driver install uiautomator2
 
-# 3. Kurulumu doğrulayın
+# 3. Verify the installation
 appium driver list --installed
-# Çıktıda uiautomator2 görünmelidir.
+# uiautomator2 should appear in the output.
 ```
 
 ---
 
-### 5. Appium Sunucusunu Başlatın
+### 5. Start the Appium Server
 ```bash
 appium
 ```
-Sunucu varsayılan olarak `http://127.0.0.1:4723` portunda çalışacaktır. Testler çalışırken bu terminali açık bırakın.
+By default, the server listens on `http://127.0.0.1:4723`. Keep this terminal open while the tests run.
 
 ---
 
@@ -383,11 +384,12 @@ valid.password=10203040
 invalid.password=wrongPass99
 unregistered.email=notfound@example.com
 locked.username=alice@example.com
-> The credentials above are the public demo credentials of the Sauce Labs demo app, not real accounts.
 
 # Reporting
 screenshot.on.failure=true
 ```
+
+> **Note:** The credentials above are the public demo credentials of the Sauce Labs demo app, not real accounts.
 
 > **Runtime Override:** Any configuration property can be overridden from the command line:
 > ```bash
@@ -466,6 +468,7 @@ mvn test -Dtest=FailedTestRunner "-Dcucumber.features=@target/rerun.txt"
 
 ### 1. Thread-Safe Driver (`Driver.java`)
 Uses `ThreadLocal<AppiumDriver>` so each test thread holds its own driver session. Tests currently run sequentially on a single emulator; the design allows parallel runs when multiple devices are available.
+
 ### 2. Screen Object Model (SOM) + Fluent Pattern
 Pages inherit from `BasePage.java` which encapsulates element wait guards. Action methods return page instances enabling fluent chaining:
 ```java
@@ -488,7 +491,7 @@ Mobile interactions (scrolls, swipes, drags) strictly implement the modern **W3C
 
 The repository includes a GitHub Actions workflow in [`.github/workflows/ci.yml`](.github/workflows/ci.yml):
 - Configures Java 21, Android SDK, and KVM hardware acceleration.
-- Starts an Android emulator (API 33) and Appium server.
+- Starts an Android emulator (API 34) and Appium server.
 - Executes `mvn test -Psmoke`.
 - Uploads HTML reports and screenshots as build artifacts.
 
@@ -496,13 +499,13 @@ The repository includes a GitHub Actions workflow in [`.github/workflows/ci.yml`
 
 ## Reporting
 
-After test execution, reports are generated automatically under `target/cucumber-reports/`:
+After test execution, reports are generated automatically under `target/`:
 
 | Report File | Format | Description |
 |-------------|--------|-------------|
-| `cucumber-report.html` | HTML | Visual interactive report with embedded failure screenshots |
-| `cucumber-report.json` | JSON | Machine-readable report for CI tools (Allure/Jenkins) |
-| `rerun.txt` | Text | List of failed scenario line numbers for easy retry |
+| `target/cucumber-reports/cucumber-report.html` | HTML | Visual interactive report with embedded failure screenshots |
+| `target/cucumber-reports/cucumber-report.json` | JSON | Machine-readable report for CI tools (Allure/Jenkins) |
+| `target/rerun.txt` | Text | List of failed scenario line numbers for easy retry |
 
 ### View Reports
 - **Windows:**
