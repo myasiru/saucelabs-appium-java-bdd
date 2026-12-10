@@ -100,39 +100,7 @@ jobs:
           force-avd-creation: true
           emulator-options: "-no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim"
           disable-animations: true
-          script: |
-            set -e
-            mkdir -p target/logs
-
-            appium server \
-              --address 127.0.0.1 \
-              --port 4723 \
-              --log target/logs/appium.log \
-              --log-timestamp \
-              --log-no-colors > /dev/null 2>&1 &
-            APPIUM_PID=$!
-            trap "kill $APPIUM_PID || true" EXIT
-
-            echo "Waiting for Appium server to be ready..."
-            READY=false
-            for i in $(seq 1 30); do
-              if curl -s http://127.0.0.1:4723/status | grep -q '"ready":true'; then
-                READY=true
-                break
-              fi
-              sleep 2
-            done
-            if [ "$READY" != "true" ]; then
-              echo "Appium server failed to start."
-              cat target/logs/appium.log || true
-              exit 1
-            fi
-            curl -s http://127.0.0.1:4723/status | python3 -m json.tool
-
-            adb devices
-            mvn test \
-              -Dcucumber.tags="${{ env.CUCUMBER_TAGS }}" \
-              --no-transfer-progress
+          script: bash .github/workflows/run-tests.sh
 
       # ── 7. Upload Reports ────────────────────────────────────────────────────
       - name: Upload Cucumber HTML Report
