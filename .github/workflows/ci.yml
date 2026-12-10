@@ -6,10 +6,9 @@
 #   1. Checkout repository
 #   2. Set up Java 21 (Temurin) & Maven cache
 #   3. Enable KVM acceleration for Android emulator
-#   4. Set up Android SDK & create AVD (API 34 / x86_64)
-#   5. Install Node.js + Appium 2.x + UiAutomator2 driver
-#   6. Boot Android Emulator, start Appium, and execute tests via Maven
-#   7. Upload HTML report & logs as build artifacts
+#   4. Install Node.js + Appium 2.x + UiAutomator2 driver
+#   5. Boot Android Emulator (API 34 / x86_64), start Appium, and run Maven tests
+#   6. Upload HTML report & logs as build artifacts
 #
 name: Mobile Test Automation CI
 
@@ -72,31 +71,7 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      # ── 5. Android SDK & AVD ─────────────────────────────────────────────────
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Accept Android SDK licenses
-        run: yes | sdkmanager --licenses || true
-
-      - name: Install Android SDK components
-        run: |
-          sdkmanager \
-            "platform-tools" \
-            "emulator" \
-            "system-images;android-${{ env.API_LEVEL }};${{ env.TARGET }};${{ env.ARCH }}" \
-            "platforms;android-${{ env.API_LEVEL }}" \
-            "build-tools;34.0.0"
-
-      - name: Create AVD
-        run: |
-          echo "no" | avdmanager create avd \
-            --force \
-            --name "${{ env.AVD_NAME }}" \
-            --package "system-images;android-${{ env.API_LEVEL }};${{ env.TARGET }};${{ env.ARCH }}" \
-            --device "${{ env.PROFILE }}"
-
-      # ── 6. Node.js + Appium 2.x ──────────────────────────────────────────────
+      # ── 5. Node.js + Appium 2.x ──────────────────────────────────────────────
       - name: Set up Node.js ${{ env.NODE_VERSION }}
         uses: actions/setup-node@v4
         with:
@@ -113,7 +88,7 @@ jobs:
           appium --version
           appium driver list --installed
 
-      # ── 7. Start Android Emulator, Appium & Run Tests ────────────────────────
+      # ── 6. Start Android Emulator, Appium & Run Tests ────────────────────────
       - name: Run Tests on Android Emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -122,7 +97,7 @@ jobs:
           arch: ${{ env.ARCH }}
           profile: ${{ env.PROFILE }}
           avd-name: ${{ env.AVD_NAME }}
-          force-avd-creation: false
+          force-avd-creation: true
           emulator-options: "-no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim"
           disable-animations: true
           script: |
@@ -159,7 +134,7 @@ jobs:
               -Dcucumber.tags="${{ env.CUCUMBER_TAGS }}" \
               --no-transfer-progress
 
-      # ── 8. Upload Reports ────────────────────────────────────────────────────
+      # ── 7. Upload Reports ────────────────────────────────────────────────────
       - name: Upload Cucumber HTML Report
         uses: actions/upload-artifact@v4
         if: always()
