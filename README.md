@@ -1,4 +1,5 @@
 # 📱 SauceLabs Mobile Test Automation Framework
+[![Mobile Test Automation CI](https://github.com/myasiru/saucelabs-appium-java-bdd/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/myasiru/saucelabs-appium-java-bdd/actions/workflows/ci.yml)
 
 > Appium 2.x · Java 21 · Maven · JUnit 5 · Cucumber BDD
 
